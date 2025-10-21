@@ -16,20 +16,26 @@ class Grouper(object):
         return Grouper(l[0], inner=Grouper.from_list(l[1:]))
 
     def build(self):
-        terms = {'field': self._field, 'size': self._size}
-        if self._exclude is not None:
-            assert isinstance(self._exclude, list)
-            terms['exclude'] = self._exclude
+        """TODO: Implement this function"""
+        name = 'terms(' + self._field + ')'
+        agg_def = {
+            'field': self._field,
+            'size': self._size
+        }
+    
         if self._include is not None:
-            assert isinstance(self._include, list)
-            terms['include'] = self._include
-
-        agg = {"terms": terms}
-
+            agg_def['include'] = self._include
+    
+        if self._exclude is not None:
+            agg_def['exclude'] = self._exclude
+    
+        result = {name: {'terms': agg_def}}
+    
         if self._inner is not None:
-            agg["aggregations"] = self._inner.build()
-
-        return {self._field: agg}
+            inner_agg = self._inner.build()
+            result[name]['aggs'] = inner_agg
+    
+        return result
 
 
 class RangeGrouper(Grouper):
