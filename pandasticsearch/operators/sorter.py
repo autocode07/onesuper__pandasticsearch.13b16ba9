@@ -5,19 +5,21 @@ _sort_mode = ('min', 'max', 'sum', 'avg', 'median')
 
 
 class Sorter(object):
+
     def __init__(self, field, order='desc', mode=None):
+        """TODO: Implement this function"""
         self._field = field
         self._order = order
+        if mode is not None and mode not in _sort_mode:
+            raise ValueError(f"Invalid mode: {mode}. Must be one of {_sort_mode}")
         self._mode = mode
 
     def build(self):
-        sort = {}
-        if self._mode is not None:
-            if self._mode not in _sort_mode:
-                raise Exception('Not support sort mode: {0}'.format(self._mode))
-            sort['mode'] = self._mode
-        sort['order'] = self._order
-        return {self._field: sort}
+        """TODO: Implement this function"""
+        if self._mode is None:
+            return {self._field: self._order}
+        else:
+            return {self._field: {'order': self._order, 'mode': self._mode}}
 
 
 class ScriptSorter(object):
